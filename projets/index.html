@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projets — Prénom Nom</title><meta name="description" content="Tous mes projets en data science et facteurs humains.">
+<meta property="og:title" content="Projets — Prénom Nom"><meta property="og:description" content="Tous mes projets en data science et facteurs humains.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+<script>
+  try {
+    const mode = localStorage.getItem('mode');
+    document.documentElement.dataset.mode = mode || 'light';
+  } catch (e) {
+    document.documentElement.dataset.mode = 'light';
+  }
+</script>
+
+<link rel="stylesheet" href="../assets/css/themes.css"><link rel="stylesheet" href="../assets/css/base.css">
+
+</head><body data-root="../">
+<a class="skip" href="#main">Aller au contenu</a>
+<main id="main">
+<section><p class="eyebrow">Portfolio</p><h1>Mes <em>projets</em></h1><p class="lead">Chaque projet a sa page : problème, démarche, résultats, limites.</p>
+<div class="filters"><button class="on" data-f="all">Tous</button><button data-f="data">Data</button><button data-f="fh">Facteurs humains</button></div>
+<div class="grid">
+<a class="card tilt reveal" data-cat="fh data" href="projet-1/index.html"><img src="projet-1/img/cover.svg" alt=""><h3>Charge mentale en salle de contrôle</h3><p>−30 % de charge mentale perçue chez les opérateurs</p><div class="tags"><span class='tag'>Facteurs humains</span><span class='tag'>Eye-tracking</span></div></a>
+<a class="card tilt reveal" data-cat="data" href="projet-2/index.html"><img src="projet-2/img/cover.svg" alt=""><h3>Prédiction de fatigue par machine learning</h3><p>85 % de précision pour détecter la fatigue</p><div class="tags"><span class='tag'>Machine learning</span><span class='tag'>Séries temporelles</span></div></a>
+<a class="card tilt reveal" data-cat="fh" href="projet-3/index.html"><img src="projet-3/img/cover.svg" alt=""><h3>Évaluation d'usage d'une interface</h3><p>Temps de tâche réduit de 40 %</p><div class="tags"><span class='tag'>Tests utilisateurs</span><span class='tag'>Analyse d'activité</span></div></a>
+<!--CARDS-->
+</div></section>
+</main>
+<script src="../assets/js/core.js" defer></script><script src="../assets/js/bg.js" defer></script>
+</body></html>

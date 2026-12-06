@@ -1,0 +1,6 @@
+/* Thème par défaut + mode clair/sombre (bouton ◐). Thèmes de projet : <body data-theme="..."> */
+:root,[data-theme=neon]{--bg:#0b0e14;--bg2:#121722;--tx:#e8ecf4;--mut:#8b95a8;--a:#cbd5e1;--b:#cbd5e1;--line:#ffffff14;--r:16px;--on:#06121a}
+html[data-mode=light]{--bg:#f7f8fb;--bg2:#fff;--tx:#12151c;--mut:#5b6475;--a:#334155;--b:#334155;--line:#00000014;--on:#fff}
+[data-theme=paper]{--bg:#f6f3ee;--bg2:#fff;--tx:#1b1b1f;--mut:#6b6b76;--a:#d9480f;--b:#5f3dc4;--line:#00000014;--on:#fff}
+[data-theme=terminal]{--bg:#050805;--bg2:#0b140b;--tx:#c8ffc8;--mut:#6fa36f;--a:#39ff14;--b:#00c2a8;--line:#39ff1422;--r:4px;font-family:ui-monospace,Consolas,monospace}
+[data-theme=sunset]{--bg:#1a0f1f;--bg2:#2a1630;--tx:#fff1e6;--mut:#c9a6b8;--a:#ff8a5c;--b:#ff5c9a;--line:#ffffff18;--r:24px}

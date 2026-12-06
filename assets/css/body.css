@@ -1,0 +1,15 @@
+.bodygrid{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:28px;align-items:start}
+@media(max-width:760px){.bodygrid{grid-template-columns:1fr}}
+#body-svg{width:100%;max-height:72vh}
+.hot{cursor:pointer;outline:none;transition:opacity .3s}
+.hot .ring{transform-box:fill-box;transform-origin:center;animation:ring 2s infinite}
+@keyframes ring{from{transform:scale(1);opacity:1}to{transform:scale(2.3);opacity:0}}
+.hot.sel circle:last-child{stroke:var(--tx);stroke-width:3}
+.hot:focus-visible circle:last-child{stroke:var(--tx);stroke-width:3}
+.mk{cursor:pointer;transition:opacity .3s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600}
+.tabs button.on{border-color:currentColor;background:color-mix(in srgb,currentColor 15%,transparent)}
+.skills{padding-left:18px;color:var(--mut);font-size:.92rem;margin-bottom:16px}.skills li{margin:4px 0}
+.card-s{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:color-mix(in srgb,var(--tx) 4%,transparent)}
+.loop{margin-top:20px;padding:14px 18px;border-left:3px solid var(--a);background:color-mix(in srgb,var(--a) 8%,transparent);border-radius:0 12px 12px 0}

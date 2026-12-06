@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Labo — Prénom Nom</title><meta name="description" content="Démos interactives : EMG, HRV, eye-tracking, évaluation d'IHM, machine learning, deep learning, RAG.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+<script>
+  try {
+    const mode = localStorage.getItem('mode');
+    document.documentElement.dataset.mode = mode || 'light';
+  } catch (e) {
+    document.documentElement.dataset.mode = 'light';
+  }
+</script>
+
+<link rel="stylesheet" href="assets/css/themes.css"><link rel="stylesheet" href="assets/css/base.css"><link rel="stylesheet" href="assets/css/lab.css"><link rel="stylesheet" href="assets/css/body.css">
+</head><body data-root="">
+<a class="skip" href="#main">Aller au contenu</a>
+<main id="main">
+<section><p class="eyebrow">Démos interactives</p><h1>Le <em>labo</em></h1>
+<p class="lead">Ce que je sais mesurer, modéliser et évaluer. Les signaux sont simulés dans le navigateur : rien n'est envoyé nulle part.</p>
+<nav class="chips"><a href="#s-emg">EMG</a><a href="#s-corps">Corps humain</a><a href="#s-signal">Traitement du signal</a><a href="#s-eye">Eye-tracking</a><a href="#s-ihm">Évaluation d'IHM</a><a href="#s-ml">Pipeline ML</a><a href="#s-dl">Deep learning</a><a href="#s-rag">RAG</a><a href="#s-cog">Cognition</a></nav></section>
+
+<section id="s-emg" class="reveal"><h2>EMG · <em>De la contraction à l'enveloppe RMS</em></h2>
+<p class="lead" style="margin-top:0">Maintenez le bouton pour « contracter » : signal brut (gris), enveloppe RMS (couleur), seuil de détection (pointillés).</p>
+<div class="lab left" id="emg"><canvas width="900" height="260"></canvas>
+<div class="ctrls"><button class="btn" id="emg-btn">Maintenir pour contracter</button>
+<label>Fenêtre RMS <input type="range" id="emg-w" min="5" max="150" value="40"><output></output> ms</label>
+<label>Seuil <input type="range" id="emg-th" min="10" max="80" value="35"></label></div>
+<div class="metrics" id="emg-m"></div>
+<p class="note">L'enveloppe RMS est causale : plus la fenêtre est longue, plus elle lisse… et plus elle retarde la détection d'activation.</p></div></section>
+
+<section id="s-corps" class="reveal"><h2>Corps humain · <em>Mesurer pour optimiser la performance</em></h2>
+<p class="lead" style="margin-top:0">Cliquez sur un capteur. Changez la situation : les signaux réagissent, et l'optimisation s'oriente vers le système ou vers l'humain lui-même.</p>
+<div class="lab left" id="body">
+<div class="ctrls"><b>Situation</b><button class="btn ghost on" data-sit="rest">Repos</button><button class="btn ghost" data-sit="phys">Effort physique</button><button class="btn ghost" data-sit="mental">Charge mentale</button>
+<b style="margin-left:14px">Optimiser</b><button class="btn ghost on" data-tgt="sys">le système</button><button class="btn ghost" data-tgt="self">l'humain</button></div>
+<div class="bodygrid"><svg id="body-svg" viewBox="0 0 300 500" role="img" aria-label="Corps humain instrumenté de capteurs"></svg>
+<div><div class="tabs" id="body-tabs"></div><ul class="skills" id="body-skills"></ul><div id="body-card"></div></div></div>
+<div class="loop" id="body-loop"></div>
+<p class="note">Signaux simulés. Les points colorés sont des capteurs : cliquez-les. Les marqueurs verts forment le squelette de capture du mouvement.</p></div></section>
+
+<section id="s-signal" class="reveal"><h2>Traitement du signal · <em> Lisser le signal</em></h2>
+<p class="lead" style="margin-top:0">Signal vrai (pointillés), signal bruité (gris), signal lissé (couleur). Comparez un filtre <b>causal</b> (temps réel, il retarde) et un filtre <b>centré</b> (zéro décalage, hors-ligne).</p>
+<div class="lab left smooth" id="smooth"><svg viewBox="0 -10 600 120" preserveAspectRatio="none"></svg>
+<div class="ctrls"><label>Méthode <select><option value="centered">Moyenne centrée (sans décalage)</option><option value="causal">Moyenne causale (temps réel)</option><option value="median">Médiane centrée</option></select></label>
+<label>Fenêtre <input type="range" min="1" max="31" value="11"><output></output> points</label><b id="smooth-lag" style="color:var(--a)"></b></div>
+<p class="note">Un filtre causal n'utilise que le passé : il retarde de ≈ (fenêtre − 1)/2 points. Ce retard décale un événement physiologique par rapport au stimulus. En hors-ligne, on filtre « à phase nulle » (fenêtre centrée, ou <code>filtfilt</code> en Python).</p></div></section>
+
+<section id="s-eye" class="reveal"><h2>Eye-tracking · <em>Chaleur, parcours, zones d'intérêt</em></h2>
+<p class="lead" style="margin-top:0">Votre souris joue le regard sur une interface fictive : carte de chaleur, parcours oculaire (fixations et saccades) et temps passé par zone d'intérêt.</p>
+<div class="lab heat" id="heat"><div data-aoi="Bandeau">Bandeau</div><div data-aoi="Menu">Menu</div><div data-aoi="Contenu principal">Contenu principal</div><div data-aoi="Alertes">Alertes</div><div data-aoi="Détails">Détails</div><canvas id="heat-c"></canvas><canvas id="scan-c" hidden></canvas></div>
+<div class="ctrls"><button class="btn ghost on" data-mode="heat">Carte de chaleur</button><button class="btn ghost" data-mode="scan">Parcours oculaire</button><button class="btn ghost" id="heat-clear">Effacer</button></div>
+<div id="heat-stats"></div></section>
+
+<section id="s-ihm" class="reveal"><h2>Évaluation d'IHM · <em>Questionnaire SUS</em></h2>
+<p class="lead" style="margin-top:0">Évaluez une interface que vous connaissez : le score d'utilisabilité (System Usability Scale) se calcule en direct.</p>
+<div class="lab left" id="sus"></div></section>
+
+<section id="s-ml" class="reveal"><h2>Pipeline ML · <em>De la donnée brute au modèle évalué</em></h2>
+<p class="lead" style="margin-top:0">Cliquez sur chaque étape : ce que je fais, et un extrait de code illustratif.</p>
+<div class="lab left" id="pipe"></div></section>
+
+<section id="s-dl" class="reveal"><h2>Deep learning · <em>Un réseau qui apprend sous vos yeux</em></h2>
+<p class="lead" style="margin-top:0">Un petit réseau de neurones (2 couches cachées) s'entraîne dans votre navigateur. Observez la frontière de décision se construire.</p>
+<div class="lab left" id="nn"><div class="two" style="grid-template-columns:1fr 1fr"><canvas id="nn-c" width="360" height="360"></canvas>
+<div><div class="ctrls"><button class="btn ghost on" data-ds="moons">Lunes</button><button class="btn ghost" data-ds="circles">Cercles</button><button class="btn ghost" data-ds="spiral">Spirales</button></div>
+<div class="ctrls"><label>Neurones <input type="range" id="nn-h" min="2" max="16" value="8"></label><label>Pas d'apprentissage <input type="range" id="nn-lr" min="0.01" max="0.3" step="0.01" value="0.08"></label></div>
+<div class="ctrls"><button class="btn" id="nn-go">▶ Entraîner</button><button class="btn ghost" id="nn-reset">Réinitialiser</button></div>
+<div class="metrics" id="nn-m"></div><svg id="nn-l" viewBox="0 0 200 50" preserveAspectRatio="none" style="height:70px;margin-top:12px"></svg><p class="note">Courbe de perte. Essayez les spirales avec peu de neurones : le modèle n'a pas assez de capacité.</p></div></div></div></section>
+
+<section id="s-rag" class="reveal"><h2>RAG · <em>Interroger une base de connaissances</em></h2>
+<p class="lead" style="margin-top:0">Posez une question : le système retrouve les passages pertinents, construit le prompt, puis répond en citant ses sources.</p>
+<div class="lab left" id="rag"><div class="flow"><span>Question</span>→<span>Vectorisation TF-IDF</span>→<span>Recherche top-k</span>→<span>Prompt</span>→<span>Génération</span></div>
+<div class="rag-q"><input id="rag-q" placeholder="Posez une question…"><button class="btn" id="rag-go">Chercher</button></div>
+<div class="ctrls"><button class="btn ghost rag-ex">Comment mesurer la fatigue musculaire ?</button><button class="btn ghost rag-ex">Que signifie un RMSSD faible ?</button><button class="btn ghost rag-ex">Comment évaluer l'utilisabilité d'une interface ?</button><button class="btn ghost rag-ex">Pourquoi valider par participant ?</button><label>Passages (top-k) <input type="range" id="rag-k" min="1" max="4" value="3"></label></div>
+<div id="rag-out"></div>
+<p class="note">Le retrieval est réel (TF-IDF + similarité cosinus, calculés ici). La génération est simulée (extraction de phrases) : un vrai système appelle un LLM à cette étape, avec le même prompt.</p></div></section>
+
+<section id="s-cog" class="reveal"><h2>Cognition · <em>Test de Stroop</em></h2><div class="lab stroop" id="stroop"></div></section>
+<section class="reveal"><h2>Cognition · <em>Temps de réaction</em></h2><div id="reaction"></div></section>
+</main>
+<script src="assets/js/core.js" defer></script><script src="assets/js/bg.js" defer></script><script src="assets/js/lab.js" defer></script><script src="assets/js/body.js" defer></script>
+<body data-root=""></html>
