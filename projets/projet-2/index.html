@@ -1,15 +1,25 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prédiction de fatigue par machine learning — Prénom Nom</title><meta name="description" content="85 % de précision pour détecter la fatigue">
-<meta property="og:title" content="Prédiction de fatigue par machine learning — Prénom Nom"><meta property="og:description" content="85 % de précision pour détecter la fatigue">
+<title>Puls-Events — Chaumeret Ethan</title>
+<meta name="description" content="Un système RAG pour explorer des événements culturels en Provence-Alpes-Côte d’Azur.">
+<meta property="og:title" content="Puls-Events — Chaumeret Ethan"><meta property="og:description" content="Un système RAG pour explorer des événements culturels en Provence-Alpes-Côte d’Azur.">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<script>try{var m=localStorage.getItem('mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+<script>try{const m=localStorage.getItem('mode');document.documentElement.dataset.mode=m||'light'}catch(e){document.documentElement.dataset.mode='light'}</script>
 <link rel="stylesheet" href="../../assets/css/themes.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="project.css">
-</head><body data-root="../../" data-theme="terminal">
+</head><body data-root="../../">
 <a class="skip" href="#main">Aller au contenu</a>
-<main id="main">
-
+<main id="main" class="project-detail">
+<nav class="project-breadcrumb" aria-label="Fil d’Ariane"><a href="../index.html">Projets</a><span aria-hidden="true">/</span><span>Puls-Events</span></nav>
+<div class="project-hero">
+<div><p class="eyebrow">Data Science / Projet 02</p><h1>Puls-Events</h1><p class="project-headline">Un système RAG pour explorer des événements culturels en Provence-Alpes-Côte d’Azur.</p><div class="project-tags"><span>RAG</span><span>FAISS + BM25</span><span>FastAPI</span><span>Gradio</span><span>Ragas</span></div><div class="project-actions"><a class="btn" href="https://github.com/EthanChmt/dev_systeme_rag" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub ↗</a><a class="btn ghost" href="../index.html">Tous les projets</a></div></div>
+<img class="project-cover" src="img/cover.svg" alt="Illustration du projet Puls-Events">
+</div>
+<section class="project-section" aria-labelledby="context"><h2 id="context">Le problème</h2><p>Comment répondre à des questions en langage naturel sur des événements réels, sans suggérer des manifestations inexistantes ou hors sujet ?</p><dl class="project-stats"><div><dt>Source</dt><dd>OpenAgenda</dd></div><div><dt>Recherche</dt><dd>Hybride : BM25 + FAISS</dd></div><div><dt>Interface</dt><dd>Gradio</dd></div><div><dt>Évaluation</dt><dd>Ragas</dd></div></dl></section>
+<section class="project-section" aria-labelledby="process"><h2 id="process">Démarche</h2><div class="project-process"><div><span class="step-no">01</span><h3>Collecte</h3><p>Événements récupérés via l’API OpenAgenda et structurés pour la recherche.</p></div><div><span class="step-no">02</span><h3>Indexation</h3><p>Représentations vectorielles Mistral et base FAISS.</p></div><div><span class="step-no">03</span><h3>Recherche</h3><p>Fusion de la recherche sémantique et lexicale BM25 ; filtrage et dédoublonnage.</p></div><div><span class="step-no">04</span><h3>Réponse</h3><p>Génération locale, API FastAPI, interface Gradio et tests d’évaluation Ragas.</p></div></div></section>
+<section class="project-section" aria-labelledby="methods"><h2 id="methods">Méthode et choix</h2><div class="project-method"><article><h3>Problème</h3><p>Un chatbot culturel doit retrouver les bons événements tout en tenant compte des lieux, dates et contraintes exprimées par l’utilisateur.</p></article><article><h3>Architecture</h3><p>Le pipeline extrait les événements d’OpenAgenda, calcule des embeddings Mistral, interroge un index FAISS et combine les candidats avec BM25. Les résultats sont filtrés et dédoublonnés avant génération.</p></article><article><h3>Produit</h3><p>Le système est accessible via une API FastAPI et une interface Gradio. Docker fournit une procédure de démarrage reproductible et le mécanisme de reconstruction permet de renouveler l’index.</p></article><article><h3>Évaluation et limites</h3><p>Des évaluations avec Ragas ont orienté l’architecture. La qualité dépend de l’actualité des données, de la pertinence du rappel documentaire et du bon fonctionnement des modèles et services externes.</p></article></div></section>
+<section class="project-section" aria-labelledby="result"><h2 id="result">Bilan et limites</h2><div class="project-outcome"><p>POC complet d’assistant culturel, de la collecte de données jusqu’à l’interface et aux tests. Le dépôt détaille la méthode d’évaluation et les arbitrages techniques.</p></div><p class="project-note">Description fondée sur le dépôt GitHub public ; consulter le code et la documentation pour les détails techniques et les évaluations.</p></section>
+<div class="project-more"><a href="../index.html">← Revenir à tous les projets</a><a href="https://github.com/EthanChmt/dev_systeme_rag" target="_blank" rel="noopener noreferrer">Consulter le dépôt GitHub ↗</a></div>
 </main>
 <script src="../../assets/js/core.js" defer></script><script src="../../assets/js/bg.js" defer></script>
 </body></html>

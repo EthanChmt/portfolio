@@ -1,15 +1,25 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Évaluation d'usage d'une interface — Prénom Nom</title><meta name="description" content="Temps de tâche réduit de 40 %">
-<meta property="og:title" content="Évaluation d'usage d'une interface — Prénom Nom"><meta property="og:description" content="Temps de tâche réduit de 40 %">
+<title>SportSee — Chaumeret Ethan</title>
+<meta name="description" content="Faire coopérer base SQL et recherche documentaire pour des réponses adaptées au type de question.">
+<meta property="og:title" content="SportSee — Chaumeret Ethan"><meta property="og:description" content="Faire coopérer base SQL et recherche documentaire pour des réponses adaptées au type de question.">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<script>try{var m=localStorage.getItem('mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+<script>try{const m=localStorage.getItem('mode');document.documentElement.dataset.mode=m||'light'}catch(e){document.documentElement.dataset.mode='light'}</script>
 <link rel="stylesheet" href="../../assets/css/themes.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="project.css">
-</head><body data-root="../../" data-theme="sunset">
+</head><body data-root="../../">
 <a class="skip" href="#main">Aller au contenu</a>
-<main id="main">
-
+<main id="main" class="project-detail">
+<nav class="project-breadcrumb" aria-label="Fil d’Ariane"><a href="../index.html">Projets</a><span aria-hidden="true">/</span><span>SportSee</span></nav>
+<div class="project-hero">
+<div><p class="eyebrow">Data Science / Projet 03</p><h1>SportSee</h1><p class="project-headline">Faire coopérer base SQL et recherche documentaire pour des réponses adaptées au type de question.</p><div class="project-tags"><span>Mistral AI</span><span>SQL</span><span>FAISS</span><span>Streamlit</span><span>Ragas</span></div><div class="project-actions"><a class="btn" href="https://github.com/EthanChmt/evaluation_LLM" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub ↗</a><a class="btn ghost" href="../index.html">Tous les projets</a></div></div>
+<img class="project-cover" src="img/cover.svg" alt="Illustration du projet SportSee">
+</div>
+<section class="project-section" aria-labelledby="context"><h2 id="context">Le problème</h2><p>Comment éviter de confondre des statistiques vérifiables avec des réponses de synthèse issues de documents non structurés ?</p><dl class="project-stats"><div><dt>Données chiffrées</dt><dd>SQLite / Text-to-SQL</dd></div><div><dt>Données textuelles</dt><dd>FAISS / RAG</dd></div><div><dt>Orchestration</dt><dd>Agent LangChain</dd></div><div><dt>Interface</dt><dd>Streamlit</dd></div></dl></section>
+<section class="project-section" aria-labelledby="process"><h2 id="process">Démarche</h2><div class="project-process"><div><span class="step-no">01</span><h3>Données structurées</h3><p>Statistiques NBA nettoyées, validées avec Pydantic et chargées dans SQLite.</p></div><div><span class="step-no">02</span><h3>Documents</h3><p>Textes multi-formats découpés puis indexés dans FAISS.</p></div><div><span class="step-no">03</span><h3>Routage</h3><p>Un agent LangChain choisit l’outil SQL ou l’outil de recherche documentaire.</p></div><div><span class="step-no">04</span><h3>Validation</h3><p>Instrumentation et évaluation du comportement à l’aide de métriques Ragas.</p></div></div></section>
+<section class="project-section" aria-labelledby="methods"><h2 id="methods">Méthode et choix</h2><div class="project-method"><article><h3>Enjeu</h3><p>Une question sur un score ou un classement exige une réponse factuelle basée sur des données structurées ; une question qualitative appelle plutôt une recherche de contexte.</p></article><article><h3>Volet quantitatif</h3><p>Les fichiers de statistiques sont nettoyés, validés par des schémas Pydantic, puis insérés dans SQLite. Un outil Text-to-SQL répond aux questions chiffrées.</p></article><article><h3>Volet qualitatif</h3><p>Les documents textuels sont extraits, éventuellement traités par OCR, segmentés et indexés avec FAISS. L’agent sélectionne l’outil pertinent selon l’intention.</p></article><article><h3>Évaluation et limites</h3><p>L’évaluation Ragas examine notamment fidélité, pertinence et rappel du contexte. La fiabilité dépend des documents indexés et de la validité des requêtes SQL générées.</p></article></div></section>
+<section class="project-section" aria-labelledby="result"><h2 id="result">Bilan et limites</h2><div class="project-outcome"><p>Démonstrateur conversationnel hybride avec interface Streamlit, outils spécialisés et instrumentation. Les résultats d’évaluation sont documentés dans le dépôt.</p></div><p class="project-note">Description fondée sur le dépôt GitHub public ; consulter le code et la documentation pour les détails techniques et les évaluations.</p></section>
+<div class="project-more"><a href="../index.html">← Revenir à tous les projets</a><a href="https://github.com/EthanChmt/evaluation_LLM" target="_blank" rel="noopener noreferrer">Consulter le dépôt GitHub ↗</a></div>
 </main>
 <script src="../../assets/js/core.js" defer></script><script src="../../assets/js/bg.js" defer></script>
 </body></html>

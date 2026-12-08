@@ -1,15 +1,25 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Charge mentale en salle de contrôle — Prénom Nom</title><meta name="description" content="−30 % de charge mentale perçue chez les opérateurs">
-<meta property="og:title" content="Charge mentale en salle de contrôle — Prénom Nom"><meta property="og:description" content="−30 % de charge mentale perçue chez les opérateurs">
+<title>AgriTech Answers — Chaumeret Ethan</title>
+<meta name="description" content="Estimer les rendements agricoles et comparer les cultures avec une approche orientée incertitude.">
+<meta property="og:title" content="AgriTech Answers — Chaumeret Ethan"><meta property="og:description" content="Estimer les rendements agricoles et comparer les cultures avec une approche orientée incertitude.">
 <meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<script>try{var m=localStorage.getItem('mode');if(m)document.documentElement.dataset.mode=m}catch(e){}</script>
+<script>try{const m=localStorage.getItem('mode');document.documentElement.dataset.mode=m||'light'}catch(e){document.documentElement.dataset.mode='light'}</script>
 <link rel="stylesheet" href="../../assets/css/themes.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="project.css">
-</head><body data-root="../../" data-theme="neon">
+</head><body data-root="../../">
 <a class="skip" href="#main">Aller au contenu</a>
-<main id="main">
-
+<main id="main" class="project-detail">
+<nav class="project-breadcrumb" aria-label="Fil d’Ariane"><a href="../index.html">Projets</a><span aria-hidden="true">/</span><span>AgriTech Answers</span></nav>
+<div class="project-hero">
+<div><p class="eyebrow">Data Science / Projet 01</p><h1>AgriTech Answers</h1><p class="project-headline">Estimer les rendements agricoles et comparer les cultures avec une approche orientée incertitude.</p><div class="project-tags"><span>Python</span><span>scikit-learn</span><span>Optuna</span><span>MLflow</span><span>FastAPI</span></div><div class="project-actions"><a class="btn" href="https://github.com/EthanChmt/agritech-answers" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub ↗</a><a class="btn ghost" href="../index.html">Tous les projets</a></div></div>
+<img class="project-cover" src="img/cover.svg" alt="Illustration du projet AgriTech Answers">
+</div>
+<section class="project-section" aria-labelledby="context"><h2 id="context">Le problème</h2><p>Comment exploiter des données climatiques et agronomiques pour estimer le rendement d’une culture et proposer des comparaisons interprétables ?</p><dl class="project-stats"><div><dt>Cible</dt><dd>Rendement, en tonnes par hectare</dd></div><div><dt>Modèles</dt><dd>Ridge et gradient boosting</dd></div><div><dt>Évaluation</dt><dd>RMSE, MAE, R²</dd></div><div><dt>API</dt><dd>Prédiction et recommandation</dd></div></dl></section>
+<section class="project-section" aria-labelledby="process"><h2 id="process">Démarche</h2><div class="project-process"><div><span class="step-no">01</span><h3>Données</h3><p>Nettoyage, dédoublonnage et sélection des variables climatiques et agronomiques.</p></div><div><span class="step-no">02</span><h3>Modèles</h3><p>Régression Ridge et HistGradientBoosting, prétraitements intégrés dans des pipelines.</p></div><div><span class="step-no">03</span><h3>Optimisation</h3><p>Validation croisée et recherche d’hyperparamètres avec Optuna.</p></div><div><span class="step-no">04</span><h3>Mise à disposition</h3><p>Suivi des essais avec MLflow et exposition des prédictions par une API FastAPI.</p></div></div></section>
+<section class="project-section" aria-labelledby="methods"><h2 id="methods">Méthode et choix</h2><div class="project-method"><article><h3>Question de départ</h3><p>Le projet confronte plusieurs approches de régression pour modéliser le rendement agricole à partir de précipitations, température, durée avant récolte, type de sol, culture et pratiques agronomiques.</p></article><article><h3>Démarche</h3><p>Les données sont nettoyées, découpées de manière reproductible, puis soumises à des pipelines de prétraitement. Des modèles Ridge et HistGradientBoosting sont comparés ; Optuna pilote la recherche d’hyperparamètres et MLflow conserve les expériences.</p></article><article><h3>Restitution</h3><p>Une API FastAPI propose une prédiction de rendement ainsi qu’un classement des cultures pour un même contexte. Le classement s’accompagne d’un avertissement lorsque les écarts sont trop faibles au regard de l’erreur du modèle.</p></article><article><h3>Limites</h3><p>Une prédiction statistique ne remplace ni une expertise agronomique ni une expérimentation de terrain. Les résultats restent tributaires du jeu d’apprentissage, de la représentativité des situations et des incertitudes de mesure.</p></article></div></section>
+<section class="project-section" aria-labelledby="result"><h2 id="result">Bilan et limites</h2><div class="project-outcome"><p>Pipeline reproductible combinant entraînement, suivi des modèles et endpoints de prédiction/recommandation. Aucun score chiffré n’est avancé ici sans rapport d’évaluation publié.</p></div><p class="project-note">Description fondée sur le dépôt GitHub public ; consulter le code et la documentation pour les détails techniques et les évaluations.</p></section>
+<div class="project-more"><a href="../index.html">← Revenir à tous les projets</a><a href="https://github.com/EthanChmt/agritech-answers" target="_blank" rel="noopener noreferrer">Consulter le dépôt GitHub ↗</a></div>
 </main>
 <script src="../../assets/js/core.js" defer></script><script src="../../assets/js/bg.js" defer></script>
 </body></html>

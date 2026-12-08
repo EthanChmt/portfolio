@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interaction tactile en mouvement — Chaumeret Ethan</title>
+<meta name="description" content="Étudier les effets de mouvements simulés sur la sélection de cibles tactiles.">
+<meta property="og:title" content="Interaction tactile en mouvement — Chaumeret Ethan"><meta property="og:description" content="Étudier les effets de mouvements simulés sur la sélection de cibles tactiles.">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<script>try{const m=localStorage.getItem('mode');document.documentElement.dataset.mode=m||'light'}catch(e){document.documentElement.dataset.mode='light'}</script>
+<link rel="stylesheet" href="../../assets/css/themes.css"><link rel="stylesheet" href="../../assets/css/base.css"><link rel="stylesheet" href="project.css">
+</head><body data-root="../../">
+<a class="skip" href="#main">Aller au contenu</a>
+<main id="main" class="project-detail">
+<nav class="project-breadcrumb" aria-label="Fil d’Ariane"><a href="../index.html">Projets</a><span aria-hidden="true">/</span><span>Interaction tactile en mouvement</span></nav>
+<div class="project-hero">
+<div><p class="eyebrow">Facteurs humains / Projet 05</p><h1>Interaction tactile en mouvement</h1><p class="project-headline">Étudier les effets de mouvements simulés sur la sélection de cibles tactiles.</p><div class="project-tags"><span>Interaction humain-système</span><span>Écran tactile</span><span>Roulis / tangage</span><span>Mesures de performance</span></div><div class="project-actions"><a class="btn ghost" href="../index.html">Tous les projets</a></div></div>
+<img class="project-cover" src="img/cover.svg" alt="Illustration du projet Interaction tactile en mouvement">
+</div>
+<section class="project-section" aria-labelledby="context"><h2 id="context">Le problème</h2><p>Le roulis et le tangage modifient-ils la réussite, la précision et la rapidité des interactions sur écran tactile ?</p><dl class="project-stats"><div><dt>Interface</dt><dd>Écran tactile</dd></div><div><dt>Conditions</dt><dd>Statique, roulis, tangage</dd></div><div><dt>Variable spatiale</dt><dd>Position de la cible</dd></div><div><dt>Critères</dt><dd>Réussite, écart, temps</dd></div></dl></section>
+<section class="project-section" aria-labelledby="process"><h2 id="process">Démarche</h2><div class="project-process"><div><span class="step-no">01</span><h3>Conditions</h3><p>Interaction en condition statique et sous mouvements simulés.</p></div><div><span class="step-no">02</span><h3>Tâche</h3><p>Sélection de plusieurs cibles réparties sur l’écran.</p></div><div><span class="step-no">03</span><h3>Mesures</h3><p>Taux de réussite, écart au centre, temps de mouvement et erreurs.</p></div><div><span class="step-no">04</span><h3>Analyse</h3><p>Étude des effets du mouvement selon la position des cibles.</p></div></div></section>
+<section class="project-section" aria-labelledby="methods">
+<h2 id="methods">Méthode et analyse</h2>
+<div class="project-method">
+  <article>
+    <h3>Une comparaison intra-participant</h3>
+    <p>Chaque personne a réalisé la tâche de pointage en condition statique et sous deux types de mouvement simulé. L’ordre des conditions et les positions présentées ont été randomisés.</p>
+  </article>
+  <article>
+    <h3>Quatre lectures du geste</h3>
+    <p>Le taux de réussite indique si le toucher atteint la cible. La distance au centre décrit la précision spatiale. Le temps de mouvement mesure la durée du geste. En cas d’échec, la distance au bord renseigne l’ampleur de l’erreur.</p>
+  </article>
+  <article>
+    <h3>Tester le rôle de la position</h3>
+    <p>L’analyse a testé l’interaction entre la condition de mouvement et la position à l’écran, en tenant compte des mesures répétées chez une même personne. Les comparaisons multiples ont été ajustées par la méthode de Holm.</p>
+  </article>
+</div>
+</section>
+<section class="project-section" aria-labelledby="result">
+  <h2 id="result">Le mouvement ne pénalise pas toutes les cibles de la même façon</h2>
+  <p>Sur les 29 participants, l’analyse met en évidence une interaction entre le mouvement et la position de la cible, à la fois sur la réussite (<i>p</i> = 0,022) et sur l’écart au centre (<i>p</i> = 0,0076).</p>
+  <div class="project-method">
+    <article>
+      <h3>Réussite</h3>
+      <p>Pour une des six cibles, le rapport des cotes de réussite entre la condition statique et le tangage est de 1,97 (<i>p</i> ajusté = 0,005). La cote exprime le rapport entre les probabilités de réussir et d’échouer.</p>
+    </article>
+    <article>
+      <h3>Précision spatiale</h3>
+      <p>Pour cette même cible, les touches sont en moyenne à 3,87 pixels de plus du centre en tangage qu’en statique (<i>p</i> ajusté = 0,0002). L’indicateur chiffre le décalage du geste, y compris au-delà du simple résultat réussi ou manqué.</p>
+    </article>
+    <article>
+      <h3>Temps de mouvement</h3>
+      <p>L’effet moyen du mouvement sur le temps n’est pas significatif (<i>p</i> = 0,144). La comparaison varie néanmoins selon la cible (<i>p</i> = 0,029 pour l’interaction).</p>
+    </article>
+    <article>
+      <h3>Amplitude des erreurs</h3>
+      <p>Lorsqu’une cible est manquée, la distance au bord varie selon sa position (<i>p</i> &lt; 0,001). L’effet moyen du mouvement sur cette distance n’est pas significatif (<i>p</i> = 0,765).</p>
+    </article>
+  </div>
+</section>
+<section class="project-section" aria-labelledby="limits">
+  <h2 id="limits">Bilan et pistes de recherche</h2>
+  <div class="project-outcome"><p>Une moyenne sur l’ensemble de l’écran peut masquer des écarts entre positions. La fréquence des échecs et leur ampleur apportent deux informations distinctes pour évaluer une interface tactile.</p></div>
+  <p class="project-note">Les résultats concernent les conditions et les emplacements testés. L’analyse des mesures musculaires et cinématiques pourrait aider à expliquer les stratégies de mouvement observées.</p>
+</section>
+<div class="project-more"><a href="../index.html">← Revenir à tous les projets</a><span>Étude de facteurs humains</span></div>
+</main>
+<script src="../../assets/js/core.js" defer></script><script src="../../assets/js/bg.js" defer></script>
+</body></html>
