@@ -135,7 +135,6 @@ figcaption{color:var(--mut);font-size:.9rem;margin-top:6px}
 .row:hover::before,.row:focus-visible::before{transform:scaleX(1)}
 .n{font:700 clamp(1.6rem,3.6vw,3rem)/1 var(--d);text-transform:uppercase}
 .m{opacity:.75;text-align:right;max-width:26ch}
-.peek{position:fixed;left:0;top:0;width:min(24vw,300px);aspect-ratio:4/3;pointer-events:none;z-index:4;opacity:0;transition:opacity .25s;display:flex;align-items:flex-end;padding:10px;font-size:.8rem;background:var(--bg2)}
 .mail{display:inline-block;margin-top:3vh;font:700 clamp(1.8rem,5vw,4.2rem)/1 var(--d);text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.14em}
 .mail:hover{color:var(--a)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
@@ -157,7 +156,7 @@ footer a {
   text-decoration: none;
 }
 
-@media(max-width:760px){.who,.lede,.appr .t,.appr figure{grid-column:1/-1}.swap{height:3.6em}.row{flex-direction:column;gap:4px}.m{text-align:left}.peek{display:none}}
+@media(max-width:760px){.who,.lede,.appr .t,.appr figure{grid-column:1/-1}.swap{height:3.6em}.row{flex-direction:column;gap:4px}.m{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* Logos du parcours */
@@ -296,7 +295,7 @@ footer a {
 
 <section id="approche" class="reveal"><h2>Mon approche</h2>
   <div class="appr"><div class="t"><p>L'humain au centre, la donnée autour. Je pars de l'activité réelle sur le terrain, je la mesure, je la modélise, puis je restitue des recommandations que les équipes peuvent appliquer.</p><p class="links"><a href="apropos.html">Mon parcours</a></p></div>
-  <figure><svg id="orb" viewBox="-260 -220 520 440" role="img" aria-label="Schéma : l'humain au centre, entouré de capteurs, modèles, terrain, tableaux de bord et statistiques">
+  <figure><svg id="orb" viewBox="-260 -220 520 440" role="img" aria-label="L’humain au centre de sept domaines : capteurs, modèles, terrain, physiologie, statistiques, performance et psychologie">
     <g id="ticks" stroke="currentColor" stroke-opacity=".35"></g>
     <g fill="none" stroke="currentColor"><circle r="40" stroke-opacity=".5"/><circle r="95" stroke-opacity=".2"/><circle r="150" stroke-opacity=".25" stroke-dasharray="2 6"/></g>
     <g id="rays" stroke="currentColor" stroke-opacity=".22"></g><g id="nodes"></g>
@@ -307,12 +306,12 @@ footer a {
 
 <section id="projets" class="reveal"><h2>Projets</h2>
   <div class="list">
-    <a class="row" href="projets/projet-1/index.html" data-p="30% 40%,68% 62%"><span class="n">AgriTech Answers</span><span class="m">Data Science · Prédiction et recommandation de cultures</span></a>
-    <a class="row" href="projets/projet-2/index.html" data-p="70% 35%,32% 66%"><span class="n">Puls-Events</span><span class="m">Data Science · Assistant culturel avec recherche augmentée</span></a>
-    <a class="row" href="projets/projet-3/index.html" data-p="45% 28%,60% 70%"><span class="n">SportSee</span><span class="m">Data Science · Agent hybride pour analyser des données NBA</span></a>
-    <a class="row" href="projets/projet-4/index.html" data-p="25% 65%,72% 38%"><span class="n">Joystick ou gamepad ?</span><span class="m">Facteurs humains · Étude de commande d’un système optronique</span></a>
-    <a class="row" href="projets/projet-5/index.html" data-p="58% 34%,26% 62%"><span class="n">Interaction tactile en mouvement</span><span class="m">Facteurs humains · Pointage tactile sous roulis et tangage</span></a>
-    <a class="row" href="projets/index.html" data-p="50% 50%,68% 38%"><span class="n">Tous les projets</span><span class="m">Consulter les cinq fiches détaillées</span></a>
+    <a class="row" href="projets/projet-1/index.html"><span class="n">AgriTech Answers</span><span class="m">Data Science · Prédiction et recommandation de cultures</span></a>
+    <a class="row" href="projets/projet-2/index.html"><span class="n">Puls-Events</span><span class="m">Data Science · Assistant culturel avec recherche augmentée</span></a>
+    <a class="row" href="projets/projet-3/index.html"><span class="n">SportSee</span><span class="m">Data Science · Agent hybride pour analyser des données NBA</span></a>
+    <a class="row" href="projets/projet-4/index.html"><span class="n">Joystick ou gamepad ?</span><span class="m">Facteurs humains · Étude de commande d’un système optronique</span></a>
+    <a class="row" href="projets/projet-5/index.html"><span class="n">Interaction tactile en mouvement</span><span class="m">Facteurs humains · Pointage tactile sous roulis et tangage</span></a>
+    <a class="row" href="projets/index.html"><span class="n">Tous les projets</span><span class="m">Consulter les cinq fiches détaillées</span></a>
   </div>
 </section>
 
@@ -328,10 +327,8 @@ footer a {
   <a href="https://github.com/EthanChmt" target="_blank" rel="noopener">GitHub</a>
 </footer>
 
-<div class="peek" id="peek" aria-hidden="true">Photo du projet</div>
-
 <script>
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(pointer:fine)').matches, $ = s => document.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = s => document.querySelector(s);
 const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
 
 const burger = document.getElementById('burger');
@@ -372,17 +369,10 @@ const ticks = $('#ticks'), rays = $('#rays'), nodes = $('#nodes'), NS = 'http://
 for (let i = 0; i < 120; i++) { const a = i * Math.PI / 60, r2 = i % 10 ? 189 : 180, l = document.createElementNS(NS, 'line');
   l.setAttribute('x1', 195 * Math.cos(a)); l.setAttribute('y1', 195 * Math.sin(a)); l.setAttribute('x2', r2 * Math.cos(a)); l.setAttribute('y2', r2 * Math.sin(a)); ticks.append(l); }
 const ns = labels.map(t => { const g = document.createElementNS(NS, 'g'), r = document.createElementNS(NS, 'line'), s = document.createElementNS(NS, 'circle'), tx = document.createElementNS(NS, 'text');
-  s.setAttribute('r', 4); s.setAttribute('fill', 'var(--tx)'); tx.setAttribute('font-size', 15); tx.setAttribute('fill', 'currentColor'); tx.setAttribute('dy', '.35em'); tx.textContent = t; g.append(s, tx); nodes.append(g); rays.append(r); return { g, r, tx }; });
-let ang = 0; const place = () => ns.forEach((n, i) => { const a = ang + i * 2 * Math.PI / ns.length, px = 150 * Math.cos(a), py = 150 * Math.sin(a), right = Math.cos(a) >= 0;
-  n.g.setAttribute('transform', `translate(${px} ${py})`); n.tx.setAttribute('x', right ? 12 : -12); n.tx.setAttribute('text-anchor', right ? 'start' : 'end'); n.r.setAttribute('x2', px); n.r.setAttribute('y2', py); });
+  s.setAttribute('r', 4); s.setAttribute('fill', 'var(--tx)'); tx.setAttribute('font-size', 15); tx.setAttribute('fill', 'currentColor'); tx.setAttribute('y', '-11'); tx.setAttribute('text-anchor', 'middle'); tx.textContent = t; g.append(s, tx); nodes.append(g); rays.append(r); return { g, r }; });
+let ang = 0; const place = () => ns.forEach((n, i) => { const a = ang + i * 2 * Math.PI / ns.length, px = 150 * Math.cos(a), py = 150 * Math.sin(a);
+  n.g.setAttribute('transform', `translate(${px} ${py})`); n.r.setAttribute('x2', px); n.r.setAttribute('y2', py); });
 place(); if (!RM) (function spin() { ang += .0022; place(); requestAnimationFrame(spin); })();
 
-// Aperçu du projet qui suit le curseur (pour une photo : pk.style.background = 'url(...) center/cover')
-if (fine) { const pk = $('#peek'); let tx = 0, ty = 0, px = 0, py = 0;
-  document.querySelectorAll('.row').forEach(r => { const [a, b] = r.dataset.p.split(',');
-    r.addEventListener('pointerenter', () => { pk.style.background = `radial-gradient(circle at ${a},var(--b),transparent 40%),radial-gradient(circle at ${b},var(--a),transparent 42%),var(--bg2)`; pk.style.opacity = 1; });
-    r.addEventListener('pointerleave', () => pk.style.opacity = 0);
-    r.addEventListener('pointermove', e => { tx = e.clientX + 28; ty = e.clientY - 70; }); });
-  (function f() { px += (tx - px) * .14; py += (ty - py) * .14; pk.style.transform = `translate(${px}px,${py}px)`; requestAnimationFrame(f); })(); }
 </script>
 </body></html>
